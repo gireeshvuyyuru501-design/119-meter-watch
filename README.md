@@ -1,6 +1,21 @@
 # 119 · Meter Watch
 
-Which meters need a second look? A local decision-support prototype for Facilities by Girish Vuyyuru.
+Flags unusual meter readings by comparing each new value with the historical median and median absolute deviation.
+
+**Author** [Girish Vuyyuru](https://github.com/gireeshvuyyuru501-design) · [GitHub repository](https://github.com/gireeshvuyyuru501-design/119-meter-watch) · [MIT license](LICENSE)
+
+## Tools and verification
+
+- Python 3.10+ and its standard HTTP server for local analysis
+- HTML, CSS and JavaScript for the browser interface
+- Python unittest and Playwright for automated checks
+- Optional Ollama summaries with `qwen2.5:3b`. Verification used a mock. The ranking runs independently of Ollama.
+
+## Screenshots
+
+| [Sample input](example.json) | [Second scenario](scenario.json) |
+| --- | --- |
+| [![119 · Meter Watch sample results](demo.png)](demo.png) | [![119 · Meter Watch results after changing inputs](scenario.png)](scenario.png) |
 
 ## Business problem
 Facilities teams need a consistent way to identify unusual meter readings among several synthetic equipment signals.
@@ -10,11 +25,6 @@ The app compares readings against prior observations and ranks meters that merit
 
 ## Architecture
 Browser interface → local Python HTTP handler → Meter Watch engine → ranked JSON response.
-
-## Technology stack
-Python 3.10+, standard-library HTTP server, HTML/CSS/JavaScript, Playwright for browser verification.
-
-![Live sample run](demo.png)
 
 ## Run
 Use Python 3.10+ with no package installation. From this directory run `python -m unittest -v`, then `python app.py`. Open http://127.0.0.1:8127 and stop with Ctrl+C before switching projects.
@@ -28,9 +38,5 @@ Modified z-score using median absolute deviation on prior readings. Scale satura
 ## Boundaries
 Flat baselines require manual review. Seasonality is not modeled. Use synthetic inputs only. No authentication, persistence, or automatic business actions. Review generated text against the numbers. Before rollout, evaluate on held-out examples with domain owners and add access controls.
 
-MIT · Girish Vuyyuru
-
 ## Second run
 Paste [scenario.json](scenario.json) into the input panel and select Run analysis.
-
-![Changed inputs and results](scenario.png)
